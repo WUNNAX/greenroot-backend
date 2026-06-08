@@ -1,0 +1,156 @@
+{
+  "users": {
+    "user_cq5pgpyhq": {
+      "first_seen": "2026-06-08T00:50:19.884Z",
+      "last_active": "2026-06-08T01:47:35.296Z",
+      "total_actions": 4,
+      "campaigns_completed": 1,
+      "tasks_completed": [
+        "tiktok",
+        "facebook",
+        "instagram",
+        "youtube"
+      ],
+      "campaign_completed": true
+    },
+    "user_so7ikne04": {
+      "first_seen": "2026-06-08T00:51:58.697Z",
+      "last_active": "2026-06-08T00:51:58.697Z",
+      "total_actions": 0,
+      "campaigns_completed": 0,
+      "tasks_completed": []
+    },
+    "user_81tz5g4pq": {
+      "first_seen": "2026-06-08T00:52:06.106Z",
+      "last_active": "2026-06-08T00:52:06.106Z",
+      "total_actions": 0,
+      "campaigns_completed": 0,
+      "tasks_completed": []
+    }
+  },
+  "campaigns": [
+    {
+      "id": 1,
+      "artist_name": "RealestmAdet",
+      "campaign_name": "Official Music Promotion",
+      "tasks": [
+        "facebook",
+        "tiktok",
+        "instagram",
+        "youtube",
+        "spotify",
+        "apple"
+      ],
+      "active": false,
+      "created_at": "2026-06-08T00:46:00.781Z"
+    },
+    {
+      "id": 2,
+      "artist_name": "Starboy Truce",
+      "campaign_name": "Follow Starboy Truce",
+      "tasks": [
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "image_url": "https://www.instagram.com/starboytruce",
+      "active": true,
+      "created_at": "2026-06-08T01:42:04.631Z"
+    }
+  ],
+  "completions": [
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "completed_at": "2026-06-08T01:47:50.339Z"
+    }
+  ],
+  "engagement": [
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "task_name": "tiktok",
+      "engaged_at": "2026-06-08T00:59:04.893Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "task_name": "facebook",
+      "engaged_at": "2026-06-08T01:45:19.922Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "task_name": "instagram",
+      "engaged_at": "2026-06-08T01:45:48.372Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "task_name": "youtube",
+      "engaged_at": "2026-06-08T01:47:50.329Z"
+    }
+  ],
+  "views": [
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T00:50:19.884Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T00:51:20.129Z"
+    },
+    {
+      "user_id": "user_so7ikne04",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T00:51:58.697Z"
+    },
+    {
+      "user_id": "user_81tz5g4pq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T00:52:06.106Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T00:58:47.571Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T01:19:07.426Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T01:19:09.910Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T01:45:05.456Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T01:45:12.744Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T01:47:30.362Z"
+    },
+    {
+      "user_id": "user_cq5pgpyhq",
+      "campaign_id": 1,
+      "viewed_at": "2026-06-08T01:47:35.296Z"
+    }
+  ],
+  "stats": {
+    "total_actions": 4,
+    "total_unlocks": 1,
+    "total_views": 11
+  }
+}

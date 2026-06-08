@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GreenRoot 2.0 | RealestmAdet</title>
+<!-- Font Awesome 6 (Official Icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top,#0a0a0f,#020205);font-family:system-ui;min-height:100vh;color:#fff}
+.container{max-width:600px;margin:0 auto;padding:20px}
+.header{text-align:center;margin-bottom:20px}
+.logo{font-size:48px;position:relative;display:inline-block}
+.logo::after{content:"🎵";position:absolute;right:-20px;top:6px;font-size:22px}
+h1{font-size:20px;background:linear-gradient(135deg,#00ff88,#00c3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Profile Card */
+.profile-card{background:linear-gradient(135deg,rgba(0,255,136,0.1),rgba(0,195,255,0.05));border-radius:24px;padding:20px;margin-bottom:20px;border:1px solid rgba(0,255,136,0.2)}
+.profile-stats{display:flex;justify-content:space-around;text-align:center}
+.profile-stat .value{font-size:24px;font-weight:bold;color:#00ff88}
+.profile-stat .label{font-size:10px;opacity:0.7}
+.level-badge{background:#00ff88;color:#000;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block}
+
+/* Artist Banner */
+.artist-banner{background:linear-gradient(135deg,#1a1a2e,#0a0a15);border-radius:32px;padding:25px;text-align:center;border:1px solid rgba(0,255,136,0.2);margin-bottom:20px}
+.artist-image{width:100px;height:100px;border-radius:50%;margin:0 auto 15px;overflow:hidden;border:3px solid #00ff88}
+.artist-image img{width:100%;height:100%;object-fit:cover}
+.artist-name{font-size:28px;font-weight:bold;background:linear-gradient(135deg,#fff,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent}
+.artist-title{font-size:13px;opacity:0.7;margin-top:5px}
+
+/* Tasks Grid */
+.task-item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.03);padding:14px 18px;margin:10px 0;border-radius:60px;cursor:pointer;transition:0.2s}
+.task-item.completed{background:rgba(0,255,136,0.15);border:1px solid #00ff88}
+.task-left{display:flex;align-items:center;gap:12px}
+.task-icon{width:28px;text-align:center;font-size:20px}
+.task-name{font-size:14px}
+.task-points{font-size:11px;color:#00ff88;margin-left:auto;margin-right:12px}
+.task-status{font-size:18px}
+
+/* Progress */
+.progress-bar-bg{height:10px;background:#1a1a2a;border-radius:20px;margin:20px 0}
+.progress-bar-fill{width:0%;height:100%;background:linear-gradient(90deg,#00ff88,#00c3ff);border-radius:20px;transition:width 0.5s}
+
+/* Unlock Button */
+.unlock-btn{width:100%;padding:16px;background:#2a2a2a;border:none;border-radius:60px;color:#fff;font-weight:bold;margin:20px 0}
+.unlock-btn.active{background:linear-gradient(90deg,#00ff88,#00c3ff);color:#000;cursor:pointer}
+
+/* Referral */
+.referral-section{background:rgba(255,255,255,0.03);border-radius:20px;padding:15px;margin:20px 0;text-align:center}
+.referral-link{background:#000;padding:12px;border-radius:12px;font-family:monospace;font-size:12px;margin:10px 0;word-break:break-all}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0;padding:20px 0;border-top:1px solid rgba(255,255,255,0.05)}
+.stat-number{font-size:20px;font-weight:bold;color:#00ff88}
+.stat-label{font-size:10px;opacity:0.6}
+
+/* Footer */
+.footer{text-align:center;font-size:10px;opacity:0.3;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">🌿</div>
+        <h1>GREENROOT 2.0</h1>
+        <p style="font-size:11px;opacity:0.6">Attention OS • Earn Points • Level Up</p>
+    </div>
+
+    <!-- User Profile -->
+    <div class="profile-card">
+        <div class="profile-stats">
+            <div class="profile-stat"><div class="value" id="userPoints">0</div><div class="label">Points</div></div>
+            <div class="profile-stat"><div class="value" id="userLevel">bronze</div><div class="label">Level</div></div>
+            <div class="profile-stat"><div class="value" id="userStreak">0</div><div class="label">Day Streak</div></div>
+        </div>
+    </div>
+
+    <!-- Artist Banner -->
+    <div class="artist-banner">
+        <div class="artist-image">
+            <img src="promo.jpg" alt="RealestmAdet" id="artistImage">
+        </div>
+        <div class="artist-name" id="artistName">RealestmAdet</div>
+        <div class="artist-title" id="campaignName">Music Promotion</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <div style="text-align:right;font-size:11px" id="completionText">0/6 Tasks</div>
+
+    <!-- Tasks Container -->
+    <div id="tasksContainer"></div>
+
+    <!-- Unlock Button -->
+    <button class="unlock-btn" id="unlockBtn" disabled>🔒 UNLOCK WIFI</button>
+
+    <!-- Referral -->
+    <div class="referral-section">
+        <div>🔗 Invite Friends, Earn 25 Points!</div>
+        <div class="referral-link" id="referralLink">Loading...</div>
+        <button onclick="copyReferral()" style="background:#00ff88;color:#000;padding:8px 16px;border:none;border-radius:20px;margin-top:8px">Copy Link</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div><div class="stat-number" id="statVisitors">0</div><div class="stat-label">Active Users</div></div>
+        <div><div class="stat-number" id="statCompletions">0</div><div class="stat-label">Unlocks</div></div>
+        <div><div class="stat-number" id="statRate">0%</div><div class="stat-label">Rate</div></div>
+    </div>
+
+    <div class="footer">⚡ GREENROOT 2.0 — ATTENTION ECONOMY</div>
+</div>
+
+<script>
+const API_URL = '';
+const urlParams = new URLSearchParams(window.location.search);
+const referrer = urlParams.get('ref');
+const USER_ID = localStorage.getItem('greenroot_user') || 'user_' + Math.random().toString(36).substr(2, 9);
+localStorage.setItem('greenroot_user', USER_ID);
+
+// TASKS WITH OFFICIAL FONT AWESOME ICONS
+const TASK_CONFIG = [
+    { name: 'facebook', label: 'Facebook', icon: 'fab fa-facebook-f', iconColor: '#1877f2', points: 8, url: 'https://facebook.com/share/p/1CZDfe4VYd/' },
+    { name: 'tiktok', label: 'TikTok', icon: 'fab fa-tiktok', iconColor: '#000000', points: 8, url: 'https://tiktok.com/@starboytruce' },
+    { name: 'instagram', label: 'Instagram', icon: 'fab fa-instagram', iconColor: '#e4405f', points: 8, url: 'https://instagram.com/starboytruce' },
+    { name: 'youtube', label: 'YouTube', icon: 'fab fa-youtube', iconColor: '#ff0000', points: 5, url: 'https://youtube.com/@realestmadet' },
+    { name: 'spotify', label: 'Spotify', icon: 'fab fa-spotify', iconColor: '#1db954', points: 5, url: 'https://open.spotify.com/artist/your-id' },
+    { name: 'apple', label: 'Apple Music', icon: 'fab fa-apple', iconColor: '#ffffff', points: 5, url: 'https://music.apple.com/your-id' }
+];
+
+let completedTasks = JSON.parse(localStorage.getItem('completed_' + USER_ID) || '[]');
+const totalTasks = TASK_CONFIG.length;
+let userPoints = 0;
+
+fetch(API_URL + '/api/track/user', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userId: USER_ID, campaignId: 1, referrer: referrer })
+});
+
+async function loadUserProfile() {
+    const res = await fetch(API_URL + '/api/user/' + USER_ID);
+    const user = await res.json();
+    if (user && user.points !== undefined) {
+        userPoints = user.points;
+        document.getElementById('userPoints').innerText = userPoints;
+        document.getElementById('userLevel').innerHTML = `<span class="level-badge">${user.level || 'bronze'}</span>`;
+        document.getElementById('userStreak').innerText = user.streak || 0;
+    }
+}
+
+function renderTasks() {
+    const container = document.getElementById('tasksContainer');
+    container.innerHTML = TASK_CONFIG.map((task, idx) => `
+        <div class="task-item ${completedTasks.includes(idx) ? 'completed' : ''}" data-index="${idx}" data-url="${task.url}">
+            <div class="task-left">
+                <div class="task-icon"><i class="${task.icon}" style="color: ${task.iconColor}; font-size: 20px; width: 24px;"></i></div>
+                <div class="task-name">${task.label}</div>
+            </div>
+            <div class="task-points">+${task.points} pts</div>
+            <div class="task-status">${completedTasks.includes(idx) ? '✓' : '○'}</div>
+        </div>
+    `).join('');
+    
+    document.querySelectorAll('.task-item').forEach(el => {
+        el.onclick = () => completeTask(parseInt(el.dataset.index), el.dataset.url);
+    });
+}
+
+async function completeTask(index, url) {
+    if (completedTasks.includes(index)) return;
+    
+    window.open(url, '_blank');
+    completedTasks.push(index);
+    localStorage.setItem('completed_' + USER_ID, JSON.stringify(completedTasks));
+    
+    const allCompleted = completedTasks.length >= 4;
+    const actionType = TASK_CONFIG[index].name === 'spotify' || TASK_CONFIG[index].name === 'apple' ? 'stream' : 'follow';
+    
+    const res = await fetch(API_URL + '/api/track/engagement', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            userId: USER_ID,
+            campaignId: 1,
+            actionType: actionType,
+            taskName: TASK_CONFIG[index].label,
+            allTasksCompleted: allCompleted
+        })
+    });
+    
+    const result = await res.json();
+    if (result.user) {
+        userPoints = result.user.points;
+        document.getElementById('userPoints').innerText = userPoints;
+    }
+    
+    renderTasks();
+    updateProgress();
+    loadUserProfile();
+    
+    if (completedTasks.length >= 4) {
+        document.getElementById('unlockBtn').disabled = false;
+        document.getElementById('unlockBtn').classList.add('active');
+    }
+}
+
+function updateProgress() {
+    const percent = (completedTasks.length / totalTasks) * 100;
+    document.getElementById('progressFill').style.width = percent + '%';
+    document.getElementById('completionText').innerText = completedTasks.length + '/' + totalTasks + ' Tasks';
+}
+
+async function loadStats() {
+    const res = await fetch(API_URL + '/api/stats/1');
+    const stats = await res.json();
+    document.getElementById('statVisitors').innerText = stats.unique_visitors || 0;
+    document.getElementById('statCompletions').innerText = stats.completions || 0;
+    document.getElementById('statRate').innerText = (stats.completion_rate || 0) + '%';
+}
+
+async function loadReferralLink() {
+    const res = await fetch(API_URL + '/api/referral/' + USER_ID);
+    const data = await res.json();
+    document.getElementById('referralLink').innerText = data.referral_link || window.location.href;
+}
+
+function copyReferral() {
+    const link = document.getElementById('referralLink').innerText;
+    navigator.clipboard.writeText(link);
+    alert('Referral link copied! Share it to earn 25 points per signup.');
+}
+
+document.getElementById('unlockBtn').onclick = () => {
+    if (completedTasks.length >= 4) {
+        document.getElementById('unlockBtn').innerText = '✅ WIFI UNLOCKED!';
+        document.getElementById('unlockBtn').style.background = '#00ff88';
+        localStorage.setItem('unlocked_' + USER_ID, 'true');
+    }
+};
+
+if (localStorage.getItem('unlocked_' + USER_ID)) {
+    document.getElementById('unlockBtn').innerText = '✅ WIFI UNLOCKED!';
+    document.getElementById('unlockBtn').style.background = '#00ff88';
+    document.getElementById('unlockBtn').disabled = false;
+}
+
+renderTasks();
+updateProgress();
+loadUserProfile();
+loadStats();
+loadReferralLink();
+setInterval(loadStats, 10000);
+</script>
+</body>
+</html>
